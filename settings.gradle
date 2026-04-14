@@ -1,0 +1,4 @@
+rootProject.name = 'sprain'
+
+include 'spring-ai-app'
+include 'mcp-server'

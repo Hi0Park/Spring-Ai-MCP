@@ -1,0 +1,72 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.5.7'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.example'
+version = '0.0.1-SNAPSHOT'
+
+java {
+    // 사용자님의 환경에 맞춰 17 또는 21로 설정하세요.
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+configurations {
+    compileOnly {
+        extendsFrom annotationProcessor
+    }
+}
+
+// ⭐ 중요: Spring AI 라이브러리는 전용 창고(Milestone)에 있습니다.
+repositories {
+    mavenCentral()
+    maven {url 'https://repo.spring.io/milestone' }
+}
+
+// ⭐ 중요: 버전 관리를 한 번에 해주는 BOM 설정입니다.
+dependencyManagement {
+    imports {
+        mavenBom "org.springframework.ai:spring-ai-bom:1.1.0-M2"
+    }
+}
+
+dependencies {
+    // 1. Web & AI Starter
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.ai:spring-ai-starter-model-ollama'
+
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+
+    implementation 'org.springframework.ai:spring-ai-starter-vector-store-pgvector'
+
+    // Source: https://mvnrepository.com/artifact/org.springframework.ai/spring-ai-pgvector-store
+    //implementation 'org.springframework.ai:spring-ai-pgvector-store'
+
+
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+    // Source: https://mvnrepository.com/artifact/org.springframework.ai/spring-ai-starter-mcp-client-webflux
+    implementation 'org.springframework.ai:spring-ai-starter-mcp-client-webflux'
+    //implementation 'org.springframework.ai:spring-ai-openai-spring-boot-starter'
+
+    // 2. Lombok (고장 나지 않게 프로세서까지 세트로 설정)
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
+    // 3. Swagger (API 테스트용)
+    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.8.5'
+
+    // 4. Test
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+    runtimeOnly 'org.postgresql:postgresql'
+
+
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
